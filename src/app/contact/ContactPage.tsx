@@ -114,7 +114,7 @@ const ContactPage = () => {
                 >
                     <p data-aos="zoom-in" data-aos-delay="300" className="text-sm text-[#0a0a0a]/70 leading-relaxed">
                         We&apos;re committed to providing prompt support. Our team is
-                        available{" "}24/7, including weekendsto assist you with any inquiries.
+                        available{" "}24/7, including weekends to assist you with any inquiries.
                     </p>
                 </div>
             </div>
