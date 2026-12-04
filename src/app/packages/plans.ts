@@ -184,6 +184,25 @@ export const plansData: Record<string, PlanSection> = {
         unlimited: true,
       },
     ],
+    monthlyOutside: [
+      {
+        id: "4gh-o1",
+        vol: "20 Mbps",
+        price: "50,000 RWF",
+        priceRaw: 50000,
+        validity: "30 days",
+        popular: true,
+        unlimited: true,
+      },
+      {
+        id: "4gh-o2",
+        vol: "50 Mbps",
+        price: "75,000 RWF",
+        priceRaw: 75000,
+        validity: "30 days",
+        unlimited: true,
+      },
+    ],
   },
   "4g-gahebuzo": {
     title: "4G Internet — Gahebuzo Packs",
