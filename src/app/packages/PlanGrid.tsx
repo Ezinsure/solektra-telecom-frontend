@@ -21,7 +21,7 @@ function GridSection({
     if (plans.length === 0) return null;
     return (
         <div>
-            <p className="text-[10px] font-medium uppercase tracking-widest text-gray-400 mb-3">
+            <p className="text-[11px] font-medium uppercase tracking-widest text-gray-500 mb-3">
                 {label}
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5 gap-3">
@@ -56,7 +56,20 @@ const PlanGrid = ({ section, activeCat, onSelect }: PlanGridProps) => {
                 <div className="space-y-7">
                     <GridSection label={`${activeCat === 'devices' ? 'Available Devices' : 'Daily bundles'}`} plans={section.daily ?? []} onSelect={onSelect} activeCat={activeCat} />
                     <GridSection label={`${activeCat === 'devices' ? 'Available Devices' : 'Weekly bundles'}`} plans={section.weekly ?? []} onSelect={onSelect} activeCat={activeCat} />
-                    <GridSection label={`${activeCat === 'devices' ? 'Available Devices' : 'Monthly bundles'}`} plans={section.monthly ?? []} onSelect={onSelect} activeCat={activeCat} />
+                    {section.monthlyOutside ? (
+                        <>
+                            <GridSection label="Monthly Bundles — Available in Kigali City, Kamonyi (Ruyenzi), Rulindo (Shyorongi), Muhanga, Huye, Rusizi, Rubavu, Musanze, Bugesera, Rwamagana, and Nyagatare." plans={section.monthly ?? []} onSelect={onSelect} activeCat={activeCat} />
+                            <GridSection label="Monthly Bundles — Available in all other districts and areas not listed above." plans={section.monthlyOutside} onSelect={onSelect} activeCat={activeCat} />
+                        </>
+                    ) : (
+                        <GridSection
+                            label={activeCat === "devices" ? "Available Devices" : "Monthly bundles"}
+                            plans={section.monthly ?? []}
+                            onSelect={onSelect}
+                            activeCat={activeCat}
+                        />
+                    )}
+                    {/* <GridSection label={`${activeCat === 'devices' ? 'Available Devices' : 'Monthly bundles'}`} plans={section.monthly ?? []} onSelect={onSelect} activeCat={activeCat} /> */}
                 </div>
             )}
         </div>

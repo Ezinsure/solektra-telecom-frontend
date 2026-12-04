@@ -19,6 +19,7 @@ export interface PlanSection {
   daily?: Plan[];
   weekly?: Plan[];
   monthly?: Plan[];
+  monthlyOutside?: Plan[];
 }
 
 export type CategoryKey = "4g" | "volte" | "devices";
