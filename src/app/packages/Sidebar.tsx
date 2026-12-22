@@ -1,10 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef } from "react";
 import { categories } from "./plans";
 import { CategoryKey } from "../types";
+import Image from "next/image";
+import TeamImg from "../../../public/assets/images/teamImg.jpeg";
 
-interface SidebarProps {
+interface TopBarProps {
   activeCat: CategoryKey;
   activeSub: string;
   onSelect: (cat: CategoryKey, sub: string) => void;
@@ -33,69 +35,99 @@ const icons: Record<string, React.ReactElement> = {
   ),
 };
 
-const SidebarPage = ({ activeCat, activeSub, onSelect }: SidebarProps) => {
-  const [openCat, setOpenCat] = useState<CategoryKey>(activeCat);
 
-  const toggleCat = (key: CategoryKey) => {
-    setOpenCat((prev) => (prev === key ? ("" as CategoryKey) : key));
+const hideScrollbar = "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
+
+const PlansTopBar = ({ activeCat, activeSub, onSelect }: TopBarProps) => {
+  const barRef = useRef<HTMLElement>(null);
+  const activeCategory = categories.find((c) => c.key === activeCat);
+
+  useEffect(() => {
+    barRef.current
+      ?.querySelectorAll<HTMLElement>('[data-active="true"]')
+      .forEach((el) =>
+        el.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }),
+      );
+  }, [activeCat, activeSub]);
+
+
+  const selectCategory = (key: CategoryKey) => {
+    if (key === activeCat) return;
+    const first = categories.find((c) => c.key === key)?.subs[0];
+    if (first) onSelect(key, first.key);
   };
 
   return (
     <nav
-      className=" w-40 sm:w-56 shrink-0  py-10 bg-[#f5f0e870] rounded-3xl px-3 overflow-auto block "
+      ref={barRef}
       aria-label="Plan categories"
+      className="sticky top-0 z-30 isolate h-72 w-full overflow-hidden rounded-2xl bg-[#0072CE]"
     >
-      {categories.map((cat) => {
-        const isOpen = openCat === cat.key;
-        return (
-          <div key={cat.key} id={cat.key}>
-            <button
-              onClick={() => toggleCat(cat.key)}
-              className={`w-full flex  rounded-md  items-center justify-between my-4 lg:px-4 py-2 text-sm font-medium transition-colors text-left cursor-pointer ${activeCat === cat.key
-                ? "text-[#1d75b3] bg-[#f5f0e8]"
-                : "text-gray-700 hover:bg-gray-50"
-                }`}
-            >
-              <span className="flex items-center gap-2 rounded-2xl">
+      <Image
+        src={TeamImg}
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="absolute inset-0 -z-20 object-cover object-[center_55%] grayscale"
+      />
+
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#004B91]/95 via-[#0072CE]/75 to-[#0072CE]/65" />
+
+      <div className="relative z-10 flex h-full flex-col">
+        <div className="flex flex-1 items-center justify-center px-4 text-center">
+          <h2 data-aos="fade-left" data-aos-delay="300" className="text-2xl font-normal tracking-tight text-white/40! italic sm:text-3xl lg:text-4xl">
+            Enjoy seamless connectivity with Solektra.
+          </h2>
+        </div>
+
+        <div className={`flex items-center gap-6 overflow-x-auto px-4 py-3 ${hideScrollbar}`}>
+          {categories.map((cat) => {
+            const isActive = activeCat === cat.key;
+
+            return (
+              <button
+                key={cat.key}
+                id={cat.key}
+                type="button"
+                aria-current={isActive ? "true" : undefined}
+                onClick={() => selectCategory(cat.key)}
+                className={`flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-xl border px-4 py-2.5 text-base font-medium transition-colors ${isActive
+                  ? "border-white/40 bg-white/20 text-white"
+                  : "border-transparent text-white hover:bg-white/10"
+                  }`}
+              >
                 {icons[cat.icon]}
                 {cat.label}
-              </span>
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2}
-                className={`w-3 h-3 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
-                aria-hidden="true"
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
-              </svg>
-            </button>
+              </button>
+            );
+          })}
+        </div>
 
-            {isOpen && (
-              <div className="pb-1">
-                {cat.subs.map((sub) => {
-                  const isActive = activeCat === cat.key && activeSub === sub.key;
-                  return (
-                    <button
-                      key={sub.key}
-                      onClick={() => onSelect(cat.key, sub.key)}
-                      className={`w-full text-left text-sm pl-8 pr-4 py-1.5 border-r-2 rounded-md transition-all cursor-pointer font-normal my-2 ${isActive
-                        ? "border-[#1d75b3] text-[#1d75b3] bg-[#E6F1FB]/40 font-normal"
-                        : "border-transparent text-gray-500 hover:text-gray-800 hover:bg-gray-50"
-                        }`}
-                    >
-                      {sub.label}
-                    </button>
-                  );
-                })}
-              </div>
-            )}
+        {activeCategory && activeCategory.subs.length > 0 && (
+          <div className={`flex items-center gap-2 overflow-x-auto border-t border-white/20 px-4 py-3 ${hideScrollbar}`}>
+            {activeCategory.subs.map((sub) => {
+              const isActive = activeSub === sub.key;
+
+              return (
+                <button
+                  key={sub.key}
+                  type="button"
+                  aria-current={isActive ? "true" : undefined}
+                  onClick={() => onSelect(activeCat, sub.key)}
+                  className={`shrink-0 cursor-pointer whitespace-nowrap rounded-full border px-4 py-1.5 text-sm transition-colors ${isActive
+                    ? "border-white/50 bg-white font-medium text-[#0072CE]"
+                    : "border-transparent text-white/90 hover:bg-white/15"
+                    }`}
+                >
+                  {sub.label}
+                </button>
+              );
+            })}
           </div>
-        );
-      })}
+        )}
+      </div>
     </nav>
-
   );
-}
-export default SidebarPage;
+};
+export default PlansTopBar;
