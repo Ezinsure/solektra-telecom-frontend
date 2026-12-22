@@ -91,7 +91,7 @@ const PricingPage = ({ searchParams }: Props) => {
             <h2 className="text-[17px] font-medium text-gray-900">
               {filtering ? `${filterLabel} plans : all categories` : currentSection.title}
             </h2>
-            <p className="text-sm text-gray-500 mt-0.5">
+            <p className="text-sm text-gray-500 mt-0.5 max-w-4xl">
               {filtering
                 ? ` plan${totalFound === 1 ? "" : "s"} across every category.`
                 : currentSection.desc}
