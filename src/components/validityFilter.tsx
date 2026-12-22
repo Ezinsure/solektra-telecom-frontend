@@ -18,7 +18,7 @@ export function ValidityFilter({
 }) {
   return (
     <div className="flex gap-4 items-center">
-      <p className="text-sm font-medium text-gray-700">Filter by Validity :</p>
+      <p className="text-sm font-medium text-gray-700 mt-">Filter by Validity :</p>
       <div
         role="radiogroup"
         aria-label="Filter by validity"
